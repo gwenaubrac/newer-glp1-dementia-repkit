@@ -43,9 +43,9 @@ data2    <- readRDS(out_path("data2_novel.rds"))
 data3    <- readRDS(out_path("data3_novel.rds"))
 cov_list <- readRDS(out_path("cov_list_novel.rds"))
 
-data1$trt <- factor(data1$trt, levels = c(0, 1), labels = c("SGLT2 Inhibitors", "Novel GLP1 Agonists"))
-data2$trt <- factor(data2$trt, levels = c(0, 1), labels = c("DPP4 Inhibitors", "Novel GLP1 Agonists"))
-data3$trt <- factor(data3$trt, levels = c(0, 1), labels = c("Sulfonylureas", "Novel GLP1 Agonists"))
+data1$trt <- factor(data1$trt, levels = c(0, 1), labels = c("SGLT2 inhibitors", "Novel GLP-1 RAs"))
+data2$trt <- factor(data2$trt, levels = c(0, 1), labels = c("DPP4 inhibitors", "Novel GLP-1 RAs"))
+data3$trt <- factor(data3$trt, levels = c(0, 1), labels = c("Sulfonylureas", "Novel GLP-1 RAs"))
 
 # Recode sex as Male/Female so the table shows both rows
 for (dn in c("data", "data1", "data2", "data3")) {
@@ -226,7 +226,7 @@ tab1_data1 <- table1(
   tab1_formula_new,
   data = data1,
   overall = c(right = "Total"),
-  caption = "Baseline Characteristics of Novel GLP1 vs SGLT2 Patients",
+  caption = "Baseline Characteristics of Novel GLP-1 RAs vs SGLT2 inhibitors Patients",
   render.categorical = render_binary,
   extra.col = list(
     "Crude SMD" = function(x, vname, ...) crude_smd_lookup[vname],
@@ -277,7 +277,7 @@ tab1_data2 <- table1(
   tab1_formula_new,
   data = data2,
   overall = c(right = "Total"),
-  caption = "Baseline Characteristics of Novel GLP1 vs DPP4 Patients",
+  caption = "Baseline Characteristics of Novel GLP-1 RAs vs DPP4 inhibitors Patients",
   render.categorical = render_binary,
   extra.col = list(
     "Crude SMD"  = function(x, vname, ...) crude_smd_lookup[vname],
@@ -327,7 +327,7 @@ tab1_data3 <- table1(
   tab1_formula_new,
   data = data3,
   overall = c(right = "Total"),
-  caption = "Baseline Characteristics of Novel GLP1 vs Sulfonylureas Patients",
+  caption = "Baseline Characteristics of Novel GLP-1 RAs vs Sulfonylureas Patients",
   render.categorical = render_binary,
   extra.col = list(
     "Crude SMD"  = function(x, vname, ...) crude_smd_lookup[vname],
@@ -402,9 +402,9 @@ manuscript_tab_dir <- file.path(project_root, "manuscript", "tables")
 # as a styled xlsx in manuscript/tables. Used for the unweighted table 1 and
 # the overlap-weighted e-table 7 below. col_headers maps the columns of
 # final_tab1 (in output order) to their header; "smd_*" columns are SMDs.
-tab1_headers <- c(var = "Variable", glp1 = "GLP-1 Agonists",
-                  sglt2 = "SGLT2 Inhibitors", smd_sglt2 = "Overlap Weight SMD a",
-                  dpp4 = "DPP4 Inhibitors",   smd_dpp4 = "Overlap Weight SMD a",
+tab1_headers <- c(var = "Variable", glp1 = "GLP-1 RAs",
+                  sglt2 = "SGLT2 inhibitors", smd_sglt2 = "Overlap Weight SMD a",
+                  dpp4 = "DPP4 inhibitors",   smd_dpp4 = "Overlap Weight SMD a",
                   sulfo = "Sulfonylureas",    smd_sulfo = "Overlap Weight SMD a")
 
 save_manuscript_tab1 <- function(final_tab1, file_name, extra_footnotes = character(0),
@@ -484,7 +484,7 @@ colnames(manuscript_tab1) <- unname(col_headers)
 
 # Append footnote rows at the bottom of the table.
 footnote_text <- c(
-  "a. Differences between GLP-1 agonists and the comparator medication on the left.",
+  "a. Differences between GLP-1 RAs and the comparator medication on the left.",
   "b. For privacy reasons, age is top-coded at 89 years. Patients aged 89 and above are represented as age 89.",
   extra_footnotes
 )
@@ -667,9 +667,9 @@ if (is_main) {
       "sums of overlap weights rounded to the nearest integer."
     ),
     col_headers = c(var = "Variable",
-                    glp1_sglt2 = "GLP-1 Agonists", sglt2 = "SGLT2 Inhibitors", smd_sglt2 = "Overlap Weight SMD a",
-                    glp1_dpp4  = "GLP-1 Agonists", dpp4  = "DPP4 Inhibitors",  smd_dpp4  = "Overlap Weight SMD a",
-                    glp1_sulfo = "GLP-1 Agonists", sulfo = "Sulfonylureas",    smd_sulfo = "Overlap Weight SMD a")
+                    glp1_sglt2 = "GLP-1 RAs", sglt2 = "SGLT2 inhibitors", smd_sglt2 = "Overlap Weight SMD a",
+                    glp1_dpp4  = "GLP-1 RAs", dpp4  = "DPP4 inhibitors",  smd_dpp4  = "Overlap Weight SMD a",
+                    glp1_sulfo = "GLP-1 RAs", sulfo = "Sulfonylureas",    smd_sulfo = "Overlap Weight SMD a")
   )
 }
 ```
@@ -718,9 +718,9 @@ header_row <- function(label) {
 
 # Map each dataframe to its cohort header
 datasets <- list(
-  "GLP-1 vs SGLT2" = data1,
-  "GLP-1 vs DPP4" = data2,
-  "GLP-1 vs sulfonylureas" = data3
+  "GLP-1 RAs vs SGLT2 inhibitors" = data1,
+  "GLP-1 RAs vs DPP4 inhibitors" = data2,
+  "GLP-1 RAs vs sulfonylureas" = data3
 )
 
 e_tab4 <- bind_rows(

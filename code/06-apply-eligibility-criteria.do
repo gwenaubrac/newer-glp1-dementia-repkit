@@ -485,7 +485,7 @@ file write log "After exclude MCI: `n_after' patients" _n
 drop if lookback_neuro_sl==1
 count
 local n_after = r(N)
-file write log "After exclude prior neuroimaging (service lines): `n_after' patients" _n
+file write log "After exclude prior neuroimaging or neurocognitive testing: `n_after' patients" _n
 
 
 drop if cov_end < index_date + 90

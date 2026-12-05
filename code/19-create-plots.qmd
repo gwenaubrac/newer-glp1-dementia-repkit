@@ -52,9 +52,9 @@ end_date <- ymd(Sys.getenv("STUDY_END", unset = "2025-12-31"))
 # Collected per-cohort ITT KM panels for the stacked manuscript figure 3.
 itt_panels <- list()
 panel_titles <- c(
-  data1 = "(a) GLP1 RAs vs SGLT2 Inhibitors",
-  data2 = "(b) GLP1 RAs vs DPP4 Inhibitors",
-  data3 = "(c) GLP1 RAs vs Sulfonylureas"
+  data1 = "(a) GLP-1 RAs vs SGLT2 inhibitors",
+  data2 = "(b) GLP-1 RAs vs DPP4 inhibitors",
+  data3 = "(c) GLP-1 RAs vs Sulfonylureas"
 )
 
 data     <- readRDS(out_path("data_novel.rds"))
@@ -74,14 +74,14 @@ for (cohort_name in c("data1", "data2", "data3")) {
   cohort <- get(cohort_name)
 
   if (cohort_name == "data1") {
-    ref <- "SGLT2 Inhibitors"
-    index <- "GLP1 RAs"
+    ref <- "SGLT2 inhibitors"
+    index <- "GLP-1 RAs"
   } else if (cohort_name == "data2") {
-    ref <- "DPP4 Inhibitors"
-    index <- "GLP1 RAs"
+    ref <- "DPP4 inhibitors"
+    index <- "GLP-1 RAs"
   } else if (cohort_name == "data3") {
     ref <- "Sulfonylureas"
-    index <- "GLP1 RAs"
+    index <- "GLP-1 RAs"
   }
 
   cohort$study_end <- end_date
@@ -258,8 +258,8 @@ if (is_main) {
 # each cohort's rds. One row per comparison: density by group before (left)
 # and after (right) overlap weighting. geom_density normalizes the weights
 # within each group, so both columns are on the density scale.
-ps_comparators <- c(data1 = "SGLT2 Inhibitors",
-                    data2 = "DPP4 Inhibitors",
+ps_comparators <- c(data1 = "SGLT2 inhibitors",
+                    data2 = "DPP4 inhibitors",
                     data3 = "Sulfonylureas")
 
 ps_density_plot <- function(ps_data, weight_col, title, subtitle) {
@@ -285,8 +285,8 @@ ps_rows <- lapply(names(ps_comparators), function(cohort_name) {
 
   # Comparator first, GLP-1 second, so colors match the KM curves.
   ps_data <- get(cohort_name) %>%
-    mutate(group = factor(if_else(trt == 1, "GLP1 RAs", ref),
-                          levels = c(ref, "GLP1 RAs")),
+    mutate(group = factor(if_else(trt == 1, "GLP-1 RAs", ref),
+                          levels = c(ref, "GLP-1 RAs")),
            unweighted = 1)
 
   p_before <- ps_density_plot(ps_data, "unweighted",
@@ -348,8 +348,8 @@ forest_data <- summary_table %>%
   filter(outcome == "dementia_allcause" & (approach == "itt")) %>%
   mutate(
     Comparator = case_when(
-      cohort == "data1" & approach == "itt" ~ "a) SGLT2 Inhibitors",
-      cohort == "data2" & approach == "itt" ~ "b) DPP4 Inhibitors",
+      cohort == "data1" & approach == "itt" ~ "a) SGLT2 inhibitors",
+      cohort == "data2" & approach == "itt" ~ "b) DPP4 inhibitors",
       cohort == "data3" & approach == "itt" ~ "c) Sulfonylureas"
     )
   )
@@ -362,12 +362,12 @@ res_plot <- forest_data %>%
     pvalue < .01 ~ "<0.01",
     TRUE ~ str_pad(as.character(round(pvalue, 2)), width=4, pad="0", side="right")
   )) %>%
-  mutate(Comparator = fct_rev(fct_relevel(Comparator, "a) SGLT2 Inhibitors", "b) DPP4 Inhibitors", "c) Sulfonylureas"))) %>%
+  mutate(Comparator = fct_rev(fct_relevel(Comparator, "a) SGLT2 inhibitors", "b) DPP4 inhibitors", "c) Sulfonylureas"))) %>%
   bind_rows(data.frame(
     Comparator = factor("Comparator"),
     estimate_lab = "HR (95% CI)",
     pvalue = "p-value",
-    count_label_trt = "Crude Events GLP1",
+    count_label_trt = "Crude Events GLP-1 RAs",
     count_label_comp = "Crude Events Comparator"
   ))
 
@@ -389,7 +389,7 @@ p_count_trt <-
     aes(
       x = 0,
       label = count_label_trt,
-      fontface = ifelse(count_label_trt == "Crude Events GLP1", "bold", "plain")
+      fontface = ifelse(count_label_trt == "Crude Events GLP-1 RAs", "bold", "plain")
     ),
     hjust = 0
   ) +
@@ -416,7 +416,7 @@ p_count_comp <-
 # Without this, p_line has 3 rows and the text columns have 4, so the line
 # and point for each HR don't align with the matching text values.
 p_line_data <- forest_data %>%
-  mutate(Comparator = fct_rev(fct_relevel(Comparator, "a) SGLT2 Inhibitors", "b) DPP4 Inhibitors", "c) Sulfonylureas"))) %>%
+  mutate(Comparator = fct_rev(fct_relevel(Comparator, "a) SGLT2 inhibitors", "b) DPP4 inhibitors", "c) Sulfonylureas"))) %>%
   bind_rows(data.frame(Comparator = factor("Comparator"),
                        hr        = NA_real_,
                        ci_lower  = NA_real_,
@@ -431,8 +431,8 @@ p_line <-
   labs(x = "HR") +
   scale_x_log10(limits = c(0.25, 2)) +
   geom_vline(xintercept = 1, linetype = "dashed") +
-  annotate("text", x = 0.7, y = 0.5, label = "GLP1 protective") +
-  annotate("text", x = 1.4, y = 0.5, label = "GLP1 harmful") +
+  annotate("text", x = 0.7, y = 0.5, label = "GLP-1 RAs protective") +
+  annotate("text", x = 1.4, y = 0.5, label = "GLP-1 RAs harmful") +
   theme(axis.line.y = element_blank(),
         axis.ticks.y = element_blank(),
         axis.text.y = element_blank(),
@@ -484,8 +484,8 @@ n_sulfo <- ns_itt$n_comp[ns_itt$cohort == "data3"]
 fmt_n <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
 
 figure_2_note <- sprintf(
-  paste0("Note: Analytic sample sizes of N=%s for GLP-1 cohort, N=%s for SGLT2 cohort, ",
-         "N=%s for DPP4 cohort, and N=%s for sulfonylureas after excluding patients with ",
+  paste0("Note: Analytic sample sizes of N=%s for GLP-1 RAs cohort, N=%s for SGLT2 inhibitors cohort, ",
+         "N=%s for DPP4 inhibitors cohort, and N=%s for sulfonylureas after excluding patients with ",
          "an event within 90 days and less than 90 days of follow-up after index date.\n",
          "Abbreviations: HR=hazard ratio."),
   fmt_n(n_glp1), fmt_n(n_sglt2), fmt_n(n_dpp4), fmt_n(n_sulfo)
@@ -580,7 +580,15 @@ sentence_case <- function(s) {
                 toupper(substr(s, m, m)),
                 substr(s, m + 1L, nchar(s))))
 }
-pretty_label <- function(s) sentence_case(sub("^After exclude ", "", s))
+pretty_label <- function(s) {
+  s <- sub("^After exclude ", "", s)
+  # The neuro exclusion flag covers both neuroimaging (MRI/CT) and
+  # neurocognitive testing CPT codes; logs written before the step 06 label
+  # was fixed say "(service lines)", so relabel that spelling too.
+  s <- sub("^prior neuroimaging \\(service lines\\)$",
+           "prior neuroimaging or neurocognitive testing", s)
+  sentence_case(s)
+}
 
 # Wrap each exclusion item so long labels (e.g. the prior-use exclusion) stay
 # inside the side box; box heights below are sized from the wrapped line count.
@@ -602,8 +610,8 @@ n_lines <- function(s) lengths(strsplit(s, "\n", fixed = TRUE))
 # --- BOX 5: one box per index_class / per index_glp1 -------------------------
 sub_n <- setNames(subgroups$novel, sub("^Subgroup novel ", "", subgroups$step))
 box5 <- data.frame(
-  label = c("Semaglutide", "Tirzepatide", "SGLT2 Inhibitors",
-            "DPP4 Inhibitors", "Sulfonylureas"),
+  label = c("Semaglutide", "Tirzepatide", "SGLT2 inhibitors",
+            "DPP4 inhibitors", "Sulfonylureas"),
   n = c(sub_n["semaglutide"], sub_n["tirzepatide"], sub_n["SGLT2"],
         sub_n["DPP4"], sub_n["sulfonylureas"]),
   stringsAsFactors = FALSE

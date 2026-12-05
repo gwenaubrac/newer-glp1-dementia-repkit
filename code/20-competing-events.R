@@ -85,12 +85,12 @@ n_boot <- as.integer(Sys.getenv("AJ_BOOT_REPS", unset = "500"))
 ps_formula <- as.formula(paste("trt ~", paste(cov_list, collapse = " + ")))
 
 cohort_labels <- list(
-  data1 = c(ref = "SGLT2 Inhibitors", index = "GLP1 RAs", short = "SGLT2",
-            title = "(a) GLP1 RAs vs SGLT2 Inhibitors"),
-  data2 = c(ref = "DPP4 Inhibitors",  index = "GLP1 RAs", short = "DPP4",
-            title = "(b) GLP1 RAs vs DPP4 Inhibitors"),
-  data3 = c(ref = "Sulfonylureas",    index = "GLP1 RAs", short = "Sulfonylureas",
-            title = "(c) GLP1 RAs vs Sulfonylureas")
+  data1 = c(ref = "SGLT2 inhibitors", index = "GLP-1 RAs", short = "SGLT2 inhibitors",
+            title = "(a) GLP-1 RAs vs SGLT2 inhibitors"),
+  data2 = c(ref = "DPP4 inhibitors",  index = "GLP-1 RAs", short = "DPP4 inhibitors",
+            title = "(b) GLP-1 RAs vs DPP4 inhibitors"),
+  data3 = c(ref = "Sulfonylureas",    index = "GLP-1 RAs", short = "Sulfonylureas",
+            title = "(c) GLP-1 RAs vs Sulfonylureas")
 )
 palette <- c("#009E73", "#CC79A7") # comparator, GLP1 (same as figure 3)
 
@@ -416,9 +416,9 @@ saveRDS(aj_results, file.path(results_dir, "aj_results_novel.rds"))
 #### MANUSCRIPT E-TABLE 8 AND E-FIGURE 2 ####
 
 cohort_cols <- c(
-  data1 = "GLP1s vs SGLT2s",
-  data2 = "GLP1s vs DPP4s",
-  data3 = "GLP1s vs Sulfonylureas"
+  data1 = "GLP-1 RAs vs SGLT2 inhibitors",
+  data2 = "GLP-1 RAs vs DPP4 inhibitors",
+  data3 = "GLP-1 RAs vs Sulfonylureas"
 )
 
 # risks and RD in %, RR as a ratio
@@ -434,7 +434,7 @@ fmt_measure <- function(out, meas) {
 etab_rows <- function(out, heading) {
   rbind(
     c(heading, rep("", length(cohort_cols))),
-    c("  Risk in GLP1 RAs, % (95% CI)",     fmt_measure(out, "risk_trt")),
+    c("  Risk in GLP-1 RAs, % (95% CI)",     fmt_measure(out, "risk_trt")),
     c("  Risk in comparator, % (95% CI)",   fmt_measure(out, "risk_comp")),
     c("  Risk difference, % (95% CI)",      fmt_measure(out, "rd")),
     c("  Risk ratio (95% CI)",              fmt_measure(out, "rr"))
@@ -445,7 +445,7 @@ etab_rows <- function(out, heading) {
 crude_events <- function(col) {
   parts <- vapply(names(cohort_cols), function(coh) {
     r <- aj_counts %>% filter(cohort == coh)
-    sprintf("GLP-1 %d vs %s %d",
+    sprintf("GLP-1 RAs %d vs %s %d",
             r[[col]][r$trt == "1"], cohort_labels[[coh]][["short"]], r[[col]][r$trt == "0"])
   }, character(1))
   paste(parts, collapse = "; ")

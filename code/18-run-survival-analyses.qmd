@@ -805,9 +805,9 @@ write_manuscript_xlsx <- function(df, path, sheet = "Sheet1", label_col = 1) {
 }
 
 cohort_cols <- c(
-  data1 = "HR (95% CI)\nGLP1s vs SGLT2s",
-  data2 = "HR (95% CI)\nGLP1s vs DPP4s",
-  data3 = "HR (95% CI)\nGLP1s vs Sulfonylureas"
+  data1 = "HR (95% CI)\nGLP-1 RAs vs SGLT2 inhibitors",
+  data2 = "HR (95% CI)\nGLP-1 RAs vs DPP4 inhibitors",
+  data3 = "HR (95% CI)\nGLP-1 RAs vs Sulfonylureas"
 )
 
 fmt_hr <- function(st, app, out = "dementia_allcause") {
@@ -840,12 +840,12 @@ colnames(e_tab6) <- c("Negative Control Outcome", unname(cohort_cols))
 # Footnote: crude (unweighted) number of events for each outcome by treatment
 # group, pulled from followup_times (ITT approach). n_events_trt = GLP-1
 # agonists, n_events_comp = comparator.
-comparator_lab <- c(data1 = "SGLT2", data2 = "DPP4", data3 = "Sulfonylureas")
+comparator_lab <- c(data1 = "SGLT2 inhibitors", data2 = "DPP4 inhibitors", data3 = "Sulfonylureas")
 crude_events <- function(out) {
   parts <- vapply(names(cohort_cols), function(coh) {
     r <- followup_times %>% filter(cohort == coh, outcome == out, approach == "itt")
     if (nrow(r) == 1)
-      sprintf("GLP-1 %d vs %s %d",
+      sprintf("GLP-1 RAs %d vs %s %d",
               as.integer(r$n_events_trt), comparator_lab[[coh]], as.integer(r$n_events_comp))
     else NA_character_
   }, character(1))
@@ -879,8 +879,8 @@ ph_models <- c(
   "pp crude"           = "  Per-protocol, crude",
   "pp weighted + IPCW" = "  Per-protocol, overlap weights"
 )
-cohort_lab <- c(data1 = "GLP1s vs SGLT2s", data2 = "GLP1s vs DPP4s",
-                data3 = "GLP1s vs Sulfonylureas")
+cohort_lab <- c(data1 = "GLP-1 RAs vs SGLT2 inhibitors", data2 = "GLP-1 RAs vs DPP4 inhibitors",
+                data3 = "GLP-1 RAs vs Sulfonylureas")
 fmt_p <- function(p) if_else(p < 0.001, "<0.001", sprintf("%.3f", p))
 
 e_tab5 <- do.call(rbind, lapply(names(cohort_lab), function(coh) {
